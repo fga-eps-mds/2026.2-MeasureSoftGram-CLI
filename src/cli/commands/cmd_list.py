@@ -99,12 +99,12 @@ def print_json_tree(data):
         key = data.get("key")
 
         if is_top:
-            result.append(f"{main_color}\nCaracterística:")
+            result.append(f"{main_color}\n" + _("Characteristic:"))
             is_top = False
         result.append(f"{main_color}{indent}{success_color}{key}")
 
         weight = data.get("weight", 0)
-        result.append(f"{main_color}{indent}Peso: {success_color}{weight}%")
+        result.append(f"{main_color}{indent}{_('Weight:')} {success_color}{weight}%")
 
         if "subcharacteristics" in data:
             result.extend(
@@ -131,12 +131,12 @@ def command_list(args):
         config_path: Path = args["config_path"]
 
         if config_path != DEFAULT_CONFIG_PATH:
-            print_info(_("Será usado arquivo informado pelo usuário: "))
+            print_info(_("The user-provided file will be used: "))
             file_path = str(config_path) + "/msgram.json"
         else:
             print_info(
                 _(
-                    "Não foi informado caminho do arquivo de configuração, será usado caminho padrão."
+                    "No configuration file path was given, the default path will be used."
                 )
             )
 
@@ -149,14 +149,10 @@ def command_list(args):
     print_rule(_("Listing Configuration Parameters"))
 
     if not (os.path.exists(file_path)):
-        print_info(_("O arquivo de configuração não foi encontrado. \n"))
+        print_info(_("The configuration file was not found. \n"))
+        print_info(_("Run 'msgram init' in the desired project to create it.\n"))
         print_info(
-            _("Execute o comando 'msgram init' no projeto desejado para criá-lo.\n")
-        )
-        print_info(
-            _(
-                "Ou use 'msgram init --config_path <path>' para informar o caminho ate o arquivo."
-            )
+            _("Or use 'msgram init --config_path <path>' to give the path to the file.")
         )
         sys.exit(1)
 
@@ -173,10 +169,8 @@ def command_list(args):
         print_info(output_string)
 
     console.line()
-    print_info(_("Para definir os pesos por comparação, use: msgram weights"))
-    print_info(
-        _("Para definir os pesos de forma manual, use: `vim .msgram/msgram.json`")
-    )
+    print_info(_("To set the weights by pairwise comparison, use: msgram weights"))
+    print_info(_("To set the weights manually, use: `vim .msgram/msgram.json`"))
 
     weight_errors = validate_weights(data)
     if weight_errors:
