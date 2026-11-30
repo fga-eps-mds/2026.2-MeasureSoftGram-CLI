@@ -2,10 +2,12 @@ import argparse
 
 from pathlib import Path
 
-from src.cli.i18n import _
+from src.cli.argparse_i18n import install_argparse_translations
+from src.cli.i18n import _, available_languages
 from src.cli.utils import THEME_CHOICES, print_help
 from src.cli.commands.cmd_diff import command_diff
 from src.cli.commands.cmd_init import command_init
+from src.cli.commands.cmd_lang import command_lang
 from src.cli.commands.cmd_extract import command_extract
 from src.cli.commands.cmd_calculate import command_calculate
 from src.cli.commands.cmd_demo import command_demo
@@ -61,6 +63,7 @@ def add_theme_argument(parser, default=argparse.SUPPRESS, dest="theme"):
 
 
 def create_parser():
+    install_argparse_translations()
     parser = ThemedArgumentParser(
         prog="msgram",
         description=_("Command line interface for measuresoftgram"),
@@ -74,6 +77,32 @@ def create_parser():
         help=_("sub-command help"),
         parser_class=ThemedArgumentParser,
     )
+
+    # =====================================< COMMAND lang >=====================================
+    parser_lang = subparsers.add_parser(
+        "lang",
+        help=_("Show or change the language of msgram messages"),
+        description=_(
+            "Saves the language for every msgram command, so you do not need to "
+            "set it on each run. The MSGRAM_LANG variable still takes precedence "
+            "for a single run."
+        ),
+    )
+    add_theme_argument(parser_lang, dest="command_theme")
+    lang_action = parser_lang.add_mutually_exclusive_group()
+    lang_action.add_argument(
+        "language",
+        nargs="?",
+        help=_("Language to save. Available: {languages}").format(
+            languages=", ".join(available_languages())
+        ),
+    )
+    lang_action.add_argument(
+        "--reset",
+        action="store_true",
+        help=_("Forget the saved language and follow the system locale again"),
+    )
+    parser_lang.set_defaults(func=command_lang)
 
     # =====================================< COMMAND init >=====================================
     parser_init = subparsers.add_parser(

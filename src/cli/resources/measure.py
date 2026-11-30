@@ -200,7 +200,9 @@ def _calculate_each_measure(calculate_infos, config, warnings=None):
             calculated = core_calculate({"measures": [measure]}, config)
         except (MeasureSoftGramCoreException, ValidationError) as error:
             _warn(
-                f"Measure '{measure['key']}' could not be calculated: {error}",
+                _("Measure '{key}' could not be calculated: {error}").format(
+                    key=measure["key"], error=error
+                ),
                 warnings,
             )
             continue

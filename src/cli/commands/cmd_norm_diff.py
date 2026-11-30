@@ -109,7 +109,7 @@ def extract_values(planned_data, calculated_data, rp_path, rd_path):
 
         if planned_keys != calculated_keys:
             raise exceptions.MeasureSoftGramCLIException(
-                "Planned and calculated files have different characteristics"
+                _("Planned and calculated files have different characteristics")
             )
 
         planned_dict = {item["key"].strip(): item["value"] for item in planned}

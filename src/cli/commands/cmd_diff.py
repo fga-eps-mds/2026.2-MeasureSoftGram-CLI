@@ -76,7 +76,9 @@ def calculate_diff(planned, calculated, rp_path, rd_path):
             diff_values = []
             if len(calculated_item["characteristics"]) != len(planned):
                 raise exceptions.MeasureSoftGramCLIException(
-                    "The size between planned and developed release vectors is not equal."
+                    _(
+                        "The size between planned and developed release vectors is not equal."
+                    )
                 )
 
             data_planned, data_calculated = extract_values(
@@ -175,7 +177,7 @@ def show_tabulate(data_calculated):
         print_diff_table(
             characteristics,
             f"{calculated['repository']} - {calculated['version']}",
-            "Characteristics",
+            _("Characteristics"),
         )
 
 
@@ -232,7 +234,7 @@ def extract_values(planned, calculated, rp_path, rd_path):
     for x in range(len(planned)):
         if planned[x]["key"] != calculated[x]["key"]:
             raise exceptions.MeasureSoftGramCLIException(
-                "Planned and calculated files have differents characteristics"
+                _("Planned and calculated files have different characteristics")
             )
         else:
             vector_calculated.append(calculated[x]["value"])

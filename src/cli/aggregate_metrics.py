@@ -67,7 +67,9 @@ def read_msgram(file_path):
 def list_msgram_files(folder_path):
     try:
         if not os.path.isdir(folder_path):
-            raise NotADirectoryError(f"{folder_path} is not a directory.")
+            raise NotADirectoryError(
+                _("{path} is not a directory.").format(path=folder_path)
+            )
 
         msgram_files = [
             file for file in os.listdir(folder_path) if file.endswith(".msgram")

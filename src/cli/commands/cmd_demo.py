@@ -49,8 +49,9 @@ def find_raw_data_dir() -> Path:
             return candidate
 
     raise FileNotFoundError(
-        f"Could not find the embedded sample dataset '{EXAMPLES_DIRNAME}/"
-        f"{RAW_DATA_DIRNAME}' with a Sonar JSON file."
+        _(
+            "Could not find the embedded sample dataset '{path}' with a Sonar JSON file."
+        ).format(path=f"{EXAMPLES_DIRNAME}/{RAW_DATA_DIRNAME}")
     )
 
 

@@ -48,7 +48,7 @@ def folder_reader(dir_path, pattern):
     num_files_error = 0
     if not list(dir_path.glob(f"*.{pattern}")):
         raise exceptions.MeasureSoftGramCLIException(
-            f"No files .{pattern} found inside folder."
+            _("No files .{pattern} found inside folder.").format(pattern=pattern)
         )
 
     for path_file in dir_path.glob(f"*.{pattern}"):
@@ -73,12 +73,14 @@ def open_json_file(path_file: Path, disable=False):
             return json.load(file)
 
     except FileNotFoundError:
-        raise exceptions.FileNotFound("The file was not found")
+        raise exceptions.FileNotFound(_("The file was not found"))
     except IsADirectoryError:
-        raise exceptions.UnableToOpenFile(f"File {path_file.name} is a directory")
+        raise exceptions.UnableToOpenFile(
+            _("File {name} is a directory").format(name=path_file.name)
+        )
     except json.JSONDecodeError as error:
         raise exceptions.InvalidMetricsJsonFile(
-            f"Failed to decode the JSON file. {error}"
+            _("Failed to decode the JSON file. {error}").format(error=error)
         )
 
 
@@ -93,7 +95,9 @@ def check_sonar_format(json_data):
 
     if len(missing_keys) > 0:
         raise exceptions.InvalidMetricsJsonFile(
-            f"Invalid Sonar JSON keys. Missing keys are: {missing_keys}"
+            _("Invalid Sonar JSON keys. Missing keys are: {keys}").format(
+                keys=missing_keys
+            )
         )
 
     base_component = json_data["baseComponent"]
@@ -104,7 +108,9 @@ def check_sonar_format(json_data):
 
     if len(missing_keys) > 0:
         raise exceptions.InvalidMetricsJsonFile(
-            f"Invalid Sonar baseComponent keys. Missing keys are: {missing_keys}"
+            _("Invalid Sonar baseComponent keys. Missing keys are: {keys}").format(
+                keys=missing_keys
+            )
         )
 
     base_component_measures = base_component["measures"]
@@ -115,23 +121,27 @@ def check_sonar_format(json_data):
 
     if len(missing_keys) > 0:
         raise exceptions.InvalidMetricsJsonFile(
-            f"Invalid Sonar baseComponent TRK measures. Missing keys are: {missing_keys}"
+            _(
+                "Invalid Sonar baseComponent TRK measures. Missing keys are: {keys}"
+            ).format(keys=missing_keys)
         )
 
     if len(json_data["components"]) == 0:
         raise exceptions.InvalidMetricsJsonFile(
-            "File with valid schema but no metrics data."
+            _("File with valid schema but no metrics data.")
         )
 
 
 def check_file_extension(file_name):
     if file_name.split(".")[-1] != "json":
-        raise exceptions.InvalidMetricsJsonFile("Only JSON files are accepted.")
+        raise exceptions.InvalidMetricsJsonFile(_("Only JSON files are accepted."))
 
 
 def raise_invalid_metric(key, metric):
     raise exceptions.InvalidMetricException(
-        f'Invalid metric value in "{key}" component for the "{metric}" metric'
+        _('Invalid metric value in "{key}" component for the "{metric}" metric').format(
+            key=key, metric=metric
+        )
     )
 
 
@@ -148,7 +158,10 @@ def check_metrics_values(json_data):
                     raise_invalid_metric(component["key"], measure["metric"])
     except KeyError as e:
         raise exceptions.InvalidMetricsJsonFile(
-            "Failed to validate Sonar JSON metrics. Please check if the file is a valid Sonar JSON"
+            _(
+                "Failed to validate Sonar JSON metrics. "
+                "Please check if the file is a valid Sonar JSON"
+            )
         ) from e
 
 

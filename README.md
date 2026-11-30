@@ -63,6 +63,23 @@ O resultado é gerado em `./msgram-demo/`. O dataset é um export real do SonarC
 
 Para ver o efeito de uma configuração diferente, edite `./msgram-demo/msgram.json` e rode `msgram demo` de novo (apague o arquivo para voltar à configuração padrão).
 
+### 5. Escolher o idioma
+
+A CLI fala inglês e português do Brasil. Grave o idioma uma vez e ele vale para todos os comandos:
+
+```bash
+msgram lang pt_BR    # ou: msgram lang en
+msgram lang          # mostra o idioma atual e de onde ele vem
+msgram lang --reset  # volta a seguir o idioma do sistema
+```
+
+A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se definido; `%APPDATA%\msgram\` no Windows). A ordem de prioridade é:
+
+1. `MSGRAM_LANG`, para uma execução pontual: `MSGRAM_LANG=en msgram -h`;
+2. o idioma gravado pelo `msgram lang`;
+3. o idioma do sistema (`LC_ALL`, `LC_MESSAGES`, `LANG` e `LANGUAGE`; `C`/`POSIX` é inglês);
+4. inglês.
+
 ---
 
 ## Principais Comandos
@@ -78,6 +95,7 @@ Para ver o efeito de uma configuração diferente, edite `./msgram-demo/msgram.j
 | `msgram diff` | Calcula e interpreta a diferença entre os tensores planejado (RP) e desenvolvido (RD) |
 | `msgram norm_diff` | Calcula a norma de Frobenius da diferença entre os tensores RP e RD |
 | `msgram demo` | Executa o pipeline completo sobre o dataset de exemplo embutido |
+| `msgram lang` | Mostra ou grava o idioma das mensagens (`en` ou `pt_BR`) |
 | `msgram <comando> -h` | Exibe as opções de um comando específico |
 
 ### Alvos do Makefile

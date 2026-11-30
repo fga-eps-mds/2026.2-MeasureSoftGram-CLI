@@ -18,6 +18,8 @@ def _compiled_catalog():
 
 
 @pytest.fixture(autouse=True)
-def _default_english_locale(monkeypatch):
+def _default_english_locale(monkeypatch, tmp_path):
     """Keep CLI output in English during tests regardless of host locale."""
     monkeypatch.setenv("MSGRAM_LANG", "en")
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg-config"))
+    monkeypatch.delenv("APPDATA", raising=False)

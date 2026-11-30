@@ -293,7 +293,7 @@ def show_tabulate(data_calculated):
     # Highlight the main TSQMI score
     tsqmi_panel = Panel(
         Align.center(f"[bold cyan]{tsqmi['value']}[/bold cyan]"),
-        title="[bold]TSQMI Score[/bold]",
+        title=f"[bold]{_('TSQMI Score')}[/bold]",
         border_style="cyan",
         padding=(1, 5),
     )
