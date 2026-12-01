@@ -131,8 +131,7 @@ def test_calculate_file(output_format, multiple_files):
         "config_path": Path(config_dirpath),
         "extracted_path": Path(extract_dirpath + (f"/{extracted_file_name}")),
     }
-    # com "with" o patch é desfeito no fim do teste; o start() sem stop() deixava o
-    # input() devolvendo o formato para todos os testes seguintes da sessão
+
     input_patch = (
         nullcontext()
         if multiple_files
