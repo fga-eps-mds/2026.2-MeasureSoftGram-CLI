@@ -205,7 +205,10 @@ def test_calculate_stops_before_calculating(tmp_path, capsys):
     assert "TSQMI" not in out
 
 
-def test_calculate_rejects_all_zero_weights_group(tmp_path, capsys):
+@patch("src.cli.commands.cmd_calculate.calculate_metrics")
+def test_calculate_rejects_all_zero_weights_group(
+    mock_calculate_metrics, tmp_path, capsys
+):
     config = copy.deepcopy(pre_config)
     for characteristic in config["characteristics"]:
         for subcharacteristic in characteristic["subcharacteristics"]:
@@ -229,6 +232,4 @@ def test_calculate_rejects_all_zero_weights_group(tmp_path, capsys):
     assert exit_info.value.code == 1
     out = normalize_cli_output(capsys.readouterr().out)
     assert f"{MODIFIABILITY}: a soma é 0 (esperado 100)" in out
-    assert "Reading extracted files" not in out
-    assert "TSQMI" not in out
-    assert "nan" not in out.lower()
+    mock_calculate_metrics.assert_not_called()
