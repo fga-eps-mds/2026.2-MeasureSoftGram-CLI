@@ -90,28 +90,40 @@ msgram weights --group characteristics                 # redefine apenas um grup
 msgram weights -cp ./meu-projeto/.msgram               # usa outro diretório de configuração
 ```
 
-Exemplo de sessão (redefinindo o grupo de características):
+Exemplo de sessão real (`MSGRAM_LANG=pt_BR`, logo após o `msgram init`), redefinindo o grupo de características:
 
 ```text
 $ msgram weights --group characteristics
-Configuração: .msgram/msgram.json
-Grupos a definir: 1 (3 comparações)
+──────────────────────────────── MSGram ────────────────────────────────
 
-Grupo 1/1 — Características (3 comparações)
+[Grupo] Características (3 comparações)
+(1/3) reliability × maintainability
   Qual é mais importante? [1] reliability  [2] maintainability  [3] igualmente: 3
+(2/3) reliability × functional_suitability
   Qual é mais importante? [1] reliability  [2] functional_suitability  [3] igualmente: 1
   Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+(3/3) maintainability × functional_suitability
   Qual é mais importante? [1] maintainability  [2] functional_suitability  [3] igualmente: 1
   Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+  ✔ Consistência: CR = 0,00
 
-  Pesos calculados (CR = 0,00):
-    reliability: 43%
-    maintainability: 43%
-    functional_suitability: 14%
+──────────────────────────────── Resumo ────────────────────────────────
 
-Gravar os pesos em .msgram/msgram.json? [s/N]: s
-Pesos gravados em .msgram/msgram.json.
+Características (CR 0,00)
+  reliability × maintainability: igualmente importantes
+  reliability × functional_suitability: reliability é moderadamente mais importante
+  maintainability × functional_suitability: maintainability é moderadamente mais importante
+                                 antes → depois
+  reliability                     34 → 43
+  maintainability                 33 → 43
+  functional_suitability          33 → 14
+
+ℹ Os demais grupos não foram alterados.
+Gravar os novos pesos em .msgram/msgram.json? [s/N]: s
+✔ Pesos gravados em .msgram/msgram.json.
 ```
+
+Sem `--group`, o comando mostra antes um cabeçalho com o total de grupos e comparações do modelo e percorre os grupos como `[Grupo 1/N]`, `[Grupo 2/N]`…
 
 ---
 
