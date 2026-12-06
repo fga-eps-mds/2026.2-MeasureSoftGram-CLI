@@ -80,6 +80,39 @@ A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se 
 3. o idioma do sistema (`LC_ALL`, `LC_MESSAGES`, `LANG` e `LANGUAGE`; `C`/`POSIX` é inglês);
 4. inglês.
 
+### 6. Definir pesos do modelo (AHP)
+
+Em vez de editar porcentagens manualmente no `.msgram/msgram.json`, use `msgram weights` para definir os pesos por comparação par a par (AHP). O comando calcula as prioridades, verifica a razão de consistência (CR ≤ 0,10 nos grupos com 3 ou mais itens) e só grava o campo `weight` depois de uma confirmação final:
+
+```bash
+msgram weights                                         # percorre todos os grupos do modelo
+msgram weights --group characteristics                 # redefine apenas um grupo
+msgram weights -cp ./meu-projeto/.msgram               # usa outro diretório de configuração
+```
+
+Exemplo de sessão (redefinindo o grupo de características):
+
+```text
+$ msgram weights --group characteristics
+Configuração: .msgram/msgram.json
+Grupos a definir: 1 (3 comparações)
+
+Grupo 1/1 — Características (3 comparações)
+  Qual é mais importante? [1] reliability  [2] maintainability  [3] igualmente: 3
+  Qual é mais importante? [1] reliability  [2] functional_suitability  [3] igualmente: 1
+  Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+  Qual é mais importante? [1] maintainability  [2] functional_suitability  [3] igualmente: 1
+  Quanto mais importante? [1] moderadamente  [2] fortemente  [3] muito fortemente  [4] extremamente: 1
+
+  Pesos calculados (CR = 0,00):
+    reliability: 43%
+    maintainability: 43%
+    functional_suitability: 14%
+
+Gravar os pesos em .msgram/msgram.json? [s/N]: s
+Pesos gravados em .msgram/msgram.json.
+```
+
 ---
 
 ## Principais Comandos
@@ -90,6 +123,7 @@ A escolha fica em `~/.config/msgram/config.json` (`$XDG_CONFIG_HOME/msgram/` se 
 |---|---|
 | `msgram init` | Cria o arquivo de configuração padrão do modelo (`.msgram/msgram.json`) |
 | `msgram list` | Lista os parâmetros da configuração atual |
+| `msgram weights` | Define os pesos do modelo por comparação par a par (AHP) |
 | `msgram extract` | Extrai as métricas suportadas a partir dos arquivos de análise |
 | `msgram calculate` | Calcula os valores das entidades do modelo a partir das métricas extraídas |
 | `msgram diff` | Calcula e interpreta a diferença entre os tensores planejado (RP) e desenvolvido (RD) |
